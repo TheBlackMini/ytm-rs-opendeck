@@ -81,7 +81,7 @@ jobs:
       - name: Build the installable archive
         run: python tools/package.py
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: plugin-ubuntu-x86_64
           path: dist/*.streamDeckPlugin
