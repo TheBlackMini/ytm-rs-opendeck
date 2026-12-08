@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ytm-rs</title>
+    <link rel="stylesheet" href="sdpi.css" />
+  </head>
+  <body>
+    <main>
+      <h1><span class="dot"></span>ytm-rs</h1>
+      <p class="note">
+        In ytm-rs, turn on <b>Settings › Connections › Stream Deck</b>. The plugin connects
+        to ytm-rs on this computer only; there is no token or sign-in.
+      </p>
+
+      <div class="row">
+        <span class="label">Server</span>
+        <code id="url">ws://127.0.0.1:26540</code>
+      </div>
+      <div class="row">
+        <span class="label">Status</span>
+        <span id="status" class="status offline">Checking…</span>
+      </div>
+      <div class="row">
+        <span class="label">Now playing</span>
+        <span id="now" class="value">—</span>
+      </div>
+
+      <button id="test" type="button">Test connection</button>
+
+      <section id="playlistSection" hidden>
+        <div class="section-title">Playlist</div>
+        <div class="row">
+          <label class="label" for="playlist">ID or link</label>
+          <input id="playlist" type="text" placeholder="PL… or a playlist link" spellcheck="false" />
+        </div>
+        <p class="note small">
+          A playlist ID, or a YouTube Music link with <code>list=</code> in it.
+        </p>
+      </section>
+
+      <section id="keysSection" hidden>
+        <div class="section-title">Keys</div>
+        <div class="row">
+          <label class="label" for="volumeStep">Volume step</label>
+          <span class="input-wrap"><input id="volumeStep" type="number" min="1" max="50" step="1" value="5" />%</span>
+        </div>
+      </section>
+
+      <section id="dialsSection" hidden>
+        <div class="section-title">Dials</div>
+        <div id="encoderVolumeStepRow" class="row">
+          <label class="label" for="encoderVolumeStep">Volume step</label>
+          <span class="input-wrap"><input id="encoderVolumeStep" type="number" min="1" max="50" step="1" value="2" />%</span>
+        </div>
+
+        <div id="encoderScreenRow" class="row">
+          <label class="label" for="encoderScreen">Touch screen</label>
+          <span class="input-wrap">
+            <select id="encoderScreen">
+              <option value="auto">Auto</option>
+              <option value="track">Track (with cover)</option>
+              <option value="compact">Compact (no cover)</option>
+              <option value="volume">Volume</option>
+            </select>
+          </span>
+        </div>
+
+        <div id="encoderModeRow" class="row">
+          <label class="label" for="encoderMode">Mode</label>
+          <span class="input-wrap">
+            <select id="encoderMode">
+              <option value="songs">Songs</option>
+              <option value="volume">Volume</option>
+              <option value="custom">Custom</option>
+            </select>
+          </span>
+        </div>
+
+        <div id="encoderCustomSection" hidden>
+        <div class="row">
+          <label class="label" for="rotateCW">Rotate clockwise</label>
+          <span class="input-wrap">
+            <select id="rotateCW">
+              <option value="none">Do nothing</option>
+              <option value="playPause">Play / Pause</option>
+              <option value="next">Next song</option>
+              <option value="previous">Previous song</option>
+              <option value="like">Like</option>
+              <option value="dislike">Dislike</option>
+              <option value="mute">Mute / restore</option>
+              <option value="volumeUp">Volume up</option>
+              <option value="volumeDown">Volume down</option>
+              <option value="shuffle">Toggle shuffle</option>
+              <option value="repeat">Cycle repeat</option>
+            </select>
+          </span>
+        </div>
+        <div class="row">
+          <label class="label" for="rotateCCW">Rotate counter-clockwise</label>
+          <span class="input-wrap">
+            <select id="rotateCCW">
+              <option value="none">Do nothing</option>
+              <option value="playPause">Play / Pause</option>
+              <option value="next">Next song</option>
+              <option value="previous">Previous song</option>
+              <option value="like">Like</option>
+              <option value="dislike">Dislike</option>
+              <option value="mute">Mute / restore</option>
+              <option value="volumeUp">Volume up</option>
+              <option value="volumeDown">Volume down</option>
+              <option value="shuffle">Toggle shuffle</option>
+              <option value="repeat">Cycle repeat</option>
+            </select>
+          </span>
+        </div>
+        <div class="row">
+          <label class="label" for="push">Push</label>
+          <span class="input-wrap">
+            <select id="push">
+              <option value="none">Do nothing</option>
+              <option value="playPause">Play / Pause</option>
+              <option value="next">Next song</option>
+              <option value="previous">Previous song</option>
+              <option value="like">Like</option>
+              <option value="dislike">Dislike</option>
+              <option value="mute">Mute / restore</option>
+              <option value="volumeUp">Volume up</option>
+              <option value="volumeDown">Volume down</option>
+              <option value="shuffle">Toggle shuffle</option>
+              <option value="repeat">Cycle repeat</option>
+            </select>
+          </span>
+        </div>
+        <div class="row">
+          <label class="label" for="tap">Tap</label>
+          <span class="input-wrap">
+            <select id="tap">
+              <option value="none">Do nothing</option>
+              <option value="playPause">Play / Pause</option>
+              <option value="next">Next song</option>
+              <option value="previous">Previous song</option>
+              <option value="like">Like</option>
+              <option value="dislike">Dislike</option>
+              <option value="mute">Mute / restore</option>
+              <option value="volumeUp">Volume up</option>
+              <option value="volumeDown">Volume down</option>
+              <option value="shuffle">Toggle shuffle</option>
+              <option value="repeat">Cycle repeat</option>
+            </select>
+          </span>
+        </div>
+        <div class="row">
+          <label class="label" for="hold">Hold</label>
+          <span class="input-wrap">
+            <select id="hold">
+              <option value="none">Do nothing</option>
+              <option value="playPause">Play / Pause</option>
+              <option value="next">Next song</option>
+              <option value="previous">Previous song</option>
+              <option value="like">Like</option>
+              <option value="dislike">Dislike</option>
+              <option value="mute">Mute / restore</option>
+              <option value="volumeUp">Volume up</option>
+              <option value="volumeDown">Volume down</option>
+              <option value="shuffle">Toggle shuffle</option>
+              <option value="repeat">Cycle repeat</option>
+            </select>
+          </span>
+        </div>
+      </div>
+      </section>
+
+      <p id="dialNote" class="note small" hidden>
+        Rotate a dial to change songs (or volume), push to play/pause (or mute), tap to like and
+        hold to dislike.
+      </p>
+    </main>
+    <script src="pi.js"></script>
+  </body>
+</html>

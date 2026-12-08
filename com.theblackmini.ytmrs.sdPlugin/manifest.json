@@ -1,0 +1,279 @@
+{
+  "$schema": "https://schemas.elgato.com/streamdeck/plugins/manifest.json",
+  "Name": "ytm-rs",
+  "Author": "ytm-rs contributors",
+  "Description": "Control ytm-rs from a Stream Deck, including the Stream Deck Plus dials and touch screen. Turn on Settings > Connections > Stream Deck in ytm-rs first.",
+  "URL": "https://github.com/grapedjuice/ytm-rs",
+  "UUID": "com.theblackmini.ytmrs",
+  "Version": "1.0.0.0",
+  "SDKVersion": 2,
+  "Software": {
+    "MinimumVersion": "6.4"
+  },
+  "OS": [
+    {
+      "Platform": "mac",
+      "MinimumVersion": "10.15"
+    },
+    {
+      "Platform": "windows",
+      "MinimumVersion": "10"
+    },
+    {
+      "Platform": "linux",
+      "MinimumVersion": "0"
+    }
+  ],
+  "Icon": "assets/plugin",
+  "Category": "ytm-rs",
+  "CategoryIcon": "assets/category",
+  "CodePath": "bin/ytm-rs-streamdeck",
+  "CodePathWin": "bin/ytm-rs-streamdeck.exe",
+  "CodePathMac": "bin/ytm-rs-streamdeck",
+  "CodePathLin": "bin/ytm-rs-streamdeck",
+  "PropertyInspectorPath": "propertyInspector/index.html",
+  "Actions": [
+    {
+      "UUID": "com.theblackmini.ytmrs.play-pause",
+      "Name": "Play / Pause",
+      "Tooltip": "Plays or pauses the current song",
+      "Icon": "assets/play",
+      "Controllers": ["Keypad", "Encoder"],
+      "States": [
+        {
+          "Image": "assets/play",
+          "TitleAlignment": "middle",
+          "FontSize": 12
+        },
+        {
+          "Image": "assets/pause",
+          "TitleAlignment": "middle",
+          "FontSize": 12
+        }
+      ],
+      "DisableAutomaticStates": true,
+      "SupportedInMultiActions": true,
+      "Encoder": {
+        "layout": "layout/track.json",
+        "StackColor": "#E23B3B",
+        "TriggerDescription": {
+          "Rotate": "Next / previous song",
+          "Push": "Play or pause",
+          "Touch": "Like",
+          "LongTouch": "Dislike"
+        }
+      }
+    },
+    {
+      "UUID": "com.theblackmini.ytmrs.next",
+      "Name": "Next",
+      "Tooltip": "Plays the next song",
+      "Icon": "assets/next",
+      "Controllers": ["Keypad"],
+      "States": [
+        {
+          "Image": "assets/next"
+        }
+      ],
+      "SupportedInMultiActions": true
+    },
+    {
+      "UUID": "com.theblackmini.ytmrs.previous",
+      "Name": "Previous",
+      "Tooltip": "Plays the previous song",
+      "Icon": "assets/previous",
+      "Controllers": ["Keypad"],
+      "States": [
+        {
+          "Image": "assets/previous"
+        }
+      ],
+      "SupportedInMultiActions": true
+    },
+    {
+      "UUID": "com.theblackmini.ytmrs.like",
+      "Name": "Like",
+      "Tooltip": "Likes or unlikes the current song",
+      "Icon": "assets/heart-outline",
+      "Controllers": ["Keypad"],
+      "States": [
+        {
+          "Image": "assets/heart-outline"
+        },
+        {
+          "Image": "assets/heart-filled"
+        }
+      ],
+      "DisableAutomaticStates": true,
+      "SupportedInMultiActions": true
+    },
+    {
+      "UUID": "com.theblackmini.ytmrs.dislike",
+      "Name": "Dislike",
+      "Tooltip": "Dislikes the current song, or removes the dislike",
+      "Icon": "assets/dislike-outline",
+      "Controllers": ["Keypad"],
+      "States": [
+        {
+          "Image": "assets/dislike-outline"
+        },
+        {
+          "Image": "assets/dislike-filled"
+        }
+      ],
+      "DisableAutomaticStates": true,
+      "SupportedInMultiActions": true
+    },
+    {
+      "UUID": "com.theblackmini.ytmrs.mute",
+      "Name": "Mute",
+      "Tooltip": "Mutes or unmutes ytm-rs",
+      "Icon": "assets/volume",
+      "Controllers": ["Keypad"],
+      "States": [
+        {
+          "Image": "assets/volume"
+        },
+        {
+          "Image": "assets/volume-muted"
+        }
+      ],
+      "DisableAutomaticStates": true,
+      "SupportedInMultiActions": true
+    },
+    {
+      "UUID": "com.theblackmini.ytmrs.volume-up",
+      "Name": "Volume",
+      "Tooltip": "Changes the volume. On a dial, push to mute.",
+      "Icon": "assets/volume-up",
+      "Controllers": ["Keypad", "Encoder"],
+      "States": [
+        {
+          "Image": "assets/volume-up"
+        }
+      ],
+      "SupportedInMultiActions": true,
+      "Encoder": {
+        "layout": "layout/track.json",
+        "StackColor": "#E23B3B",
+        "TriggerDescription": {
+          "Rotate": "Volume",
+          "Push": "Mute",
+          "Touch": "Like",
+          "LongTouch": "Dislike"
+        }
+      }
+    },
+    {
+      "UUID": "com.theblackmini.ytmrs.volume-down",
+      "Name": "Volume Down",
+      "Tooltip": "Turns the volume down. On a dial, rotate to change it and push to mute.",
+      "Icon": "assets/volume-down",
+      "Controllers": ["Keypad", "Encoder"],
+      "States": [
+        {
+          "Image": "assets/volume-down"
+        }
+      ],
+      "SupportedInMultiActions": true,
+      "Encoder": {
+        "layout": "layout/track.json",
+        "StackColor": "#E23B3B",
+        "TriggerDescription": {
+          "Rotate": "Volume",
+          "Push": "Mute",
+          "Touch": "Like",
+          "LongTouch": "Dislike"
+        }
+      }
+    },
+    {
+      "UUID": "com.theblackmini.ytmrs.track-info",
+      "Name": "Track Info",
+      "Tooltip": "Shows the cover, title and artist of the current song",
+      "Icon": "assets/track",
+      "Controllers": ["Keypad"],
+      "States": [
+        {
+          "Image": "assets/track",
+          "TitleAlignment": "bottom",
+          "FontSize": 10
+        }
+      ],
+      "SupportedInMultiActions": true
+    },
+    {
+      "UUID": "com.theblackmini.ytmrs.play-playlist",
+      "Name": "Play Playlist",
+      "Tooltip": "Plays a playlist by ID or link",
+      "Icon": "assets/playlist",
+      "Controllers": ["Keypad"],
+      "States": [
+        {
+          "Image": "assets/playlist"
+        }
+      ],
+      "SupportedInMultiActions": true
+    },
+    {
+      "UUID": "com.theblackmini.ytmrs.shuffle",
+      "Name": "Shuffle",
+      "Tooltip": "Turns shuffle on or off",
+      "Icon": "assets/shuffle-off",
+      "Controllers": ["Keypad"],
+      "States": [
+        {
+          "Image": "assets/shuffle-off"
+        },
+        {
+          "Image": "assets/shuffle-on"
+        }
+      ],
+      "DisableAutomaticStates": true,
+      "SupportedInMultiActions": true
+    },
+    {
+      "UUID": "com.theblackmini.ytmrs.repeat",
+      "Name": "Repeat",
+      "Tooltip": "Cycles repeat: off, all, one",
+      "Icon": "assets/repeat-off",
+      "Controllers": ["Keypad"],
+      "States": [
+        {
+          "Image": "assets/repeat-off"
+        },
+        {
+          "Image": "assets/repeat-all"
+        },
+        {
+          "Image": "assets/repeat-one"
+        }
+      ],
+      "DisableAutomaticStates": true,
+      "SupportedInMultiActions": true
+    },
+    {
+      "UUID": "com.theblackmini.ytmrs.encoder",
+      "Name": "Encoder Control",
+      "Tooltip": "Controls ytm-rs from a Stream Deck Plus dial and touch screen. Mode: Songs, Volume, or Custom with full gesture mapping.",
+      "Icon": "assets/encoder",
+      "Controllers": ["Encoder"],
+      "States": [
+        {
+          "Image": "assets/encoder"
+        }
+      ],
+      "Encoder": {
+        "layout": "layout/track.json",
+        "StackColor": "#E23B3B",
+        "TriggerDescription": {
+          "Rotate": "Next / previous song",
+          "Push": "Play or pause",
+          "Touch": "Like",
+          "LongTouch": "Dislike"
+        }
+      },
+      "SupportedInMultiActions": true
+    }
+  ]
+}

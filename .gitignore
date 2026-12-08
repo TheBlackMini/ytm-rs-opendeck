@@ -1,0 +1,4 @@
+dist/
+target/
+com.theblackmini.ytmrs.sdPlugin/bin/
+__pycache__/

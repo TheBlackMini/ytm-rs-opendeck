@@ -1,0 +1,167 @@
+:root {
+  color-scheme: dark;
+  --bg: #1b1b1d;
+  --panel: #242427;
+  --line: #34343a;
+  --text: #f2f2f3;
+  --dim: #a0a0a8;
+  --red: #e23b3b;
+  --green: #4bc46b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font: 13px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+main {
+  padding: 14px;
+}
+
+h1 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 10px;
+  font-size: 17px;
+  font-weight: 650;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--red);
+  box-shadow: 0 0 0 3px rgba(226, 59, 59, 0.18);
+}
+
+.note {
+  margin: 0 0 12px;
+  color: var(--dim);
+}
+
+.note.small {
+  margin-top: 14px;
+  font-size: 11.5px;
+}
+
+.note b {
+  color: var(--text);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.label {
+  color: var(--dim);
+  flex: 0 0 auto;
+}
+
+code {
+  color: var(--text);
+  font: 12px/1.4 ui-monospace, "Cascadia Mono", monospace;
+  overflow-wrap: anywhere;
+  text-align: right;
+}
+
+.value {
+  text-align: right;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.status {
+  font-weight: 600;
+}
+
+.status.online {
+  color: var(--green);
+}
+
+.status.offline {
+  color: var(--dim);
+}
+
+button {
+  width: 100%;
+  margin: 12px 0 2px;
+  padding: 8px 12px;
+  border: 1px solid #484850;
+  border-radius: 6px;
+  background: var(--panel);
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:hover {
+  border-color: var(--red);
+}
+
+button:active {
+  background: #303036;
+}
+
+.section-title {
+  margin: 16px 0 2px;
+  color: var(--dim);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.input-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--dim);
+}
+
+input[type="number"] {
+  width: 64px;
+  padding: 5px 7px;
+  border: 1px solid #484850;
+  border-radius: 5px;
+  background: var(--panel);
+  color: var(--text);
+  font: inherit;
+  text-align: right;
+}
+
+input[type="text"] {
+  width: 100%;
+  min-width: 0;
+  padding: 5px 7px;
+  border: 1px solid #484850;
+  border-radius: 5px;
+  background: var(--panel);
+  color: var(--text);
+  font: inherit;
+}
+
+input[type="number"]:focus,
+input[type="text"]:focus {
+  border-color: var(--red);
+  outline: none;
+}
+
+[hidden] {
+  display: none !important;
+}

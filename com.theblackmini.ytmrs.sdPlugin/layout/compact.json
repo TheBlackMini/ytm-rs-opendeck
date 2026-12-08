@@ -1,0 +1,39 @@
+{
+  "$schema": "https://schemas.elgato.com/streamdeck/plugins/layout.json",
+  "id": "com.theblackmini.ytmrs.compact",
+  "items": [
+    {
+      "key": "title",
+      "type": "text",
+      "rect": [10, 12, 180, 20],
+      "font": { "size": 16, "weight": 600 },
+      "alignment": "left",
+      "zOrder": 1
+    },
+    {
+      "key": "artist",
+      "type": "text",
+      "rect": [10, 33, 180, 18],
+      "font": { "size": 14, "weight": 400 },
+      "alignment": "left",
+      "zOrder": 2
+    },
+    {
+      "key": "state",
+      "type": "text",
+      "rect": [10, 52, 180, 18],
+      "font": { "size": 13, "weight": 400 },
+      "alignment": "left",
+      "zOrder": 3
+    },
+    {
+      "key": "progress",
+      "type": "bar",
+      "subtype": 4,
+      "rect": [10, 76, 180, 12],
+      "border_w": 0,
+      "value": 0,
+      "zOrder": 4
+    }
+  ]
+}
