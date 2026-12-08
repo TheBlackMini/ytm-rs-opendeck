@@ -29,7 +29,7 @@ jobs:
       tag: ${{ steps.version.outputs.tag }}
       version: ${{ steps.version.outputs.version }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: ${{ github.event.inputs.tag || github.ref }}
 
@@ -62,7 +62,7 @@ jobs:
             os: macos-15-intel
             target: x86_64-apple-darwin
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: ${{ needs.validate.outputs.tag }}
 
@@ -74,14 +74,14 @@ jobs:
         with:
           key: ${{ matrix.target }}
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
-          python-version: "3.12"
+          python-version: "3.15"
 
       - name: Build the installable archive
         run: python tools/package.py --target "${{ matrix.target }}" --output "dist/ytm-rs-streamdeck-${{ needs.validate.outputs.version }}-${{ matrix.name }}.streamDeckPlugin"
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: plugin-${{ matrix.name }}
           path: dist/*.streamDeckPlugin
@@ -95,7 +95,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           pattern: plugin-*
           path: dist
@@ -106,7 +106,7 @@ jobs:
         run: sha256sum *.streamDeckPlugin > SHA256SUMS.txt
 
       - name: Create the release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           tag_name: ${{ needs.validate.outputs.tag }}
           name: ytm-rs Stream Deck plugin ${{ needs.validate.outputs.tag }}
