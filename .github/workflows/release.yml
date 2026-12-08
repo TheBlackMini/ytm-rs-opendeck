@@ -106,7 +106,7 @@ jobs:
         run: sha256sum *.streamDeckPlugin > SHA256SUMS.txt
 
       - name: Create the release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           tag_name: ${{ needs.validate.outputs.tag }}
           name: ytm-rs Stream Deck plugin ${{ needs.validate.outputs.tag }}
